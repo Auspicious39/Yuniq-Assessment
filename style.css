@@ -8,13 +8,14 @@ body {
   margin: 0;
   color: #111827;
 }
+
 .container {
-  max-width: 960px;
+  max-width: 700px;
   margin: 24px auto;
   padding: 16px;
 }
 
-header {
+ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -24,14 +25,14 @@ header {
 
 header h1 {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 26px;
 }
 
-.controls {
+ .controls {
   display: flex;
   gap: 8px;
   align-items: center;
-}
+} 
 
 .controls input {
   padding: 8px 12px;
@@ -49,9 +50,13 @@ header h1 {
 }
 
 .list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.list > * {
+  flex: 1 1 100px;
 }
 
 .card {
@@ -61,38 +66,45 @@ header h1 {
   cursor: pointer;
   background: #fff;
   transition: box-shadow 0.12s;
-}
+} 
 
 .card-main {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
+
 .name {
   font-weight: 600;
 }
+
 .email {
   color: #374151;
-  font-size: 0.9rem;
+  font-size: 12px;
 }
+
 .company {
   color: #6b7280;
-  font-size: 0.85rem;
+  font-size: 12px;
 }
+
 .card-extra {
   margin-top: 10px;
   border-top: 1px dashed #e5e7eb;
   padding-top: 10px;
-  font-size: 0.9rem;
+  font-size: 12px;
 }
+
 .info {
   padding: 12px;
   color: #374151;
 }
+
 .error {
   padding: 12px;
   color: #b91c1c;
 }
+
 footer {
   margin-top: 20px;
   color: #6b7280;
@@ -113,4 +125,8 @@ footer {
   .controls button {
     width: 100%;
   }
+
+  .list > * {
+  flex: 1 1 840px;
+}
 }
