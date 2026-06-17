@@ -1,0 +1,97 @@
+SECTION A
+1.	Var is the old way of declaring variables. ({ if (true) { var x = 10; } console.log(x) 10  })
+
+  Let is used when the value may change later. (let x = 2;
+x = 5;)
+
+Const is used when the value should stay the same. (const x = 2;
+ x = 5; Error)
+
+Const signals intent and reduces cognitive load
+
+2.	It prints 3 
+Replacing var with let would  give the output 0,1,2 
+
+3.	== compares values only  while === compares both value and type.
+I would use === because it is more accurate and safer.
+
+4.	Props are data passed from a parent component to a child component. 
+State is data that belongs to a component and can change over time.
+
+5.	You should not change state directly because React may not detect the change
+What I would do is setUser({
+  ...user,
+  name: "Ada"
+});
+
+6.	The dependency array tells react when to run the effect
+When an empty array is passed the effect runs only once when the component is first rendered.
+
+7.	It’s how react knows which item was added, removed, or moved without re-rendering the whole list.
+The index stays the same while the data underneath changes.
+
+8.	A controlled input is one where React fully owns the value <input value={search} onChange={(e) => setSearch(e.target.value)} />
+
+9.	.parent {
+ display: flex;
+ justify-content: center;
+ align-items: center;
+}
+
+
+10.	 const user1: User = {
+  id: 1,
+ name: "Wale"
+};
+
+const user2: User = {
+ id: 2,
+ name: "Tayo",
+};
+
+const user3 : User ={
+ Id: 3,
+ email: "ada@example.com",
+};
+
+
+
+SECTION B
+Missing dependency array in useEffect
+Direct state mutation (search = ...) 
+Missing key prop in .map()
+Uncontrolled input 
+
+
+import { useState, useEffect } from "react";
+
+function UserList() {
+  const [users, setUsers] = useState([]);
+  const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    fetch("/api/users")
+      .then((res) => res.json())
+      .then((data) => setUsers(data));
+  }, []);
+
+  const filtered = users.filter((u) =>
+    u.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div>
+      <input
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        placeholder="Search users"
+      />
+
+      {filtered.map((u) => (
+        <div key={u.id}>
+          {u.name.toUpperCase()}
+        </div>
+      ))}
+    </div>
+  );
+}
