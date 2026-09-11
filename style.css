@@ -10,9 +10,12 @@ body {
 }
 
 .container {
-  max-width: 700px;
+  
+  max-width: 840px;
   margin: 24px auto;
   padding: 16px;
+  background:url(Images/image.jpg);
+  border-radius: 20px;
 }
 
  header {
@@ -36,14 +39,14 @@ header h1 {
 
 .controls input {
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: 12px;
   border: 1px solid #d1d5db;
   min-width: 200px;
 }
 
 .controls button {
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: 12px;
   border: 1px solid #d1d5db;
   background: #fff;
   cursor: pointer;
@@ -56,13 +59,13 @@ header h1 {
 }
 
 .list > * {
-  flex: 1 1 100px;
+  flex: 3 3 200px;
 }
 
 .card {
   border: 1px solid #e5e7eb;
   padding: 12px;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
   background: #fff;
   transition: box-shadow 0.12s;
@@ -79,7 +82,7 @@ header h1 {
 }
 
 .email {
-  color: #374151;
+  color: #0000EE;
   font-size: 12px;
 }
 
@@ -90,7 +93,6 @@ header h1 {
 
 .card-extra {
   margin-top: 10px;
-  border-top: 1px dashed #e5e7eb;
   padding-top: 10px;
   font-size: 12px;
 }
